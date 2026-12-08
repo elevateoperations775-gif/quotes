@@ -3,6 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sierra Shine Mobile Detailing | Instant Quote</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f14;
+      --card-bg: #131922;
+      --card-border: #1f2a38;
+      --accent-blue: #0088ff;
+      --accent-aqua: #00e5c3;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --input-bg: #0e131a;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg-dark); color: var(--text-main); line-height: 1.5; padding: 16px; display: flex; justify-content: center; }
+    .app-container { width: 100%; max-width: 540px; padding-bottom: 40px; }
+    .header { background: linear-gradient(135deg, #111827 0%, #0b0f14 100%); border: 1px solid var(--card-border); border-top: 4px solid var(--accent-aqua); border-radius: var(--radius); padding: 22px 20px; margin-bottom: 16px; text-align: center; }
+    .badge { display: inline-block; background: rgba(0, 229, 195, 0.12); color: var(--accent-aqua); font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .header p { color: var(--text-muted); font-size: 14px; }
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+    .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent-aqua); margin-bottom: 12px; }
+    .option-grid { display: grid; gap: 10px; }
+    .option-item { background: var(--input-bg); border: 1.5px solid var(--card-border); border-radius: 10px; padding: 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .option-item.selected { border-color: var(--accent-aqua); background: rgba(0, 229, 195, 0.08); }
+    .option-info h3 { font-size: 16px; font-weight: 600; }
+    .option-info span { font-size: 13px; color: var(--text-muted); display: block; }
+    .option-price { font-size: 17px; font-weight: 800; color: var(--accent-aqua); white-space: nowrap; margin-left: 12px; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+    input, select, textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 9px; padding: 11px 12px; color: var(--text-main); font-size: 15px; outline: none; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .summary-box { background: linear-gradient(135deg, rgba(0, 136, 255, 0.14), rgba(0, 229, 195, 0.12)); border: 1.5px solid var(--accent-blue); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+    .summary-line { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); margin-bottom: 6px; }
+    .summary-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 10px; margin-top: 8px; }
+    .total-amount { font-size: 28px; font-weight: 900; color: var(--accent-aqua); }
+    .deposit-note { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 16px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; display: block; }
+    .btn-primary { background: linear-gradient(90deg, var(--accent-blue), var(--accent-aqua)); color: #05080c; }
+    .btn-cashapp { background: #00d632; color: #05080c; margin-bottom: 10px; }
+    .btn-venmo { background: #008cff; color: #ffffff; margin-bottom: 10px; }
+    .btn-sms { background: #1e293b; color: #ffffff; border: 1px solid var(--card-border); }
+    #confirmationSection { display: none; margin-top: 16px; }
+    .receipt-box { background: var(--input-bg); border: 1px dashed var(--accent-aqua); border-radius: 10px; padding: 14px; font-size: 13px; color: #e2e8f0; white-space: pre-line; margin-bottom: 14px; }
+    .footer-credit { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 20px; }
+    .footer-credit a { color: var(--accent-aqua); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <div class="badge" id="serviceAreaBadge">Reno • Sparks • Washoe County</div>
+    <h1 id="bizName">Sierra Shine Mobile Detailing</h1>
+    <p id="bizTagline">Instant 30-Second Quote & Same-Week Booking</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title">1. Choose Base Package</div>
+    <div class="option-grid" id="baseServicesList">
+      <div class="option-item selected"><div class="option-info"><h3>Express Wash & Interior Refresh</h3><span>Sedan / Small SUV • Foam wash, vacuum, wipe-down</span></div><div class="option-price">$95</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">2. Optional Add-Ons</div>
+    <div class="option-grid" id="addonsList"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">3. Your Details & Preferred Day</div>
+    <div class="row-2">
+      <div class="form-group"><label>Your Name *</label><input type="text" id="custName" placeholder="Alex Rivera" /></div>
+      <div class="form-group"><label>Cell Phone *</label><input type="tel" id="custPhone" placeholder="(775) 555-0199" /></div>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>City / Neighborhood</label>
+        <select id="custArea">
+          <option value="Reno (Central / South)">Reno (Central / South)</option>
+          <option value="Sparks / Spanish Springs">Sparks / Spanish Springs</option>
+          <option value="North Valleys / Lemmon Valley">North Valleys / Lemmon Valley</option>
+          <option value="Cold Springs / Verdi">Cold Springs / Verdi</option>
+          <option value="Washoe Valley / Outer (+$15)">Washoe Valley / Outer (+$15)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Preferred Date</label><input type="date" id="custDate" /></div>
+    </div>
+    <div class="form-group" style="margin-bottom:0;">
+      <label>Notes (Vehicle / Home Size / Details)</label>
+      <textarea id="custNotes" rows="2" placeholder="e.g., 2021 Ford F-150 Crew Cab, pet hair in back seat"></textarea>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <div class="summary-line"><span>Base Service</span><span id="summaryBase">$95</span></div>
+    <div class="summary-line"><span>Selected Add-Ons</span><span id="summaryAddons">$0</span></div>
+    <div class="summary-line" id="travelRow" style="display:none;"><span>Extended Travel Fee</span><span>$15</span></div>
+    <div class="summary-total"><span>Estimated Total</span><span class="total-amount" id="summaryTotal">$95</span></div>
+    <div class="deposit-note" id="depositLine">Lock in your appointment slot with a <strong>$25 deposit</strong> (credited toward total).</div>
+  </div>
+
+  <button class="btn btn-primary" onclick="generateBooking()">Lock In Quote & View Deposit Options →</button>
+
+  <div class="card" id="confirmationSection">
+    <div class="section-title">✓ Quote Ready — Lock In Your Slot</div>
+    <div class="receipt-box" id="receiptText"></div>
+    <a id="cashAppBtn" href="#" target="_blank" class="btn btn-cashapp">Pay Deposit via Cash App</a>
+    <a id="venmoBtn" href="#" target="_blank" class="btn btn-venmo">Pay Deposit via Venmo</a>
+    <a id="smsBtn" href="#" class="btn btn-sms">📲 Text This Quote Directly to Provider</a>
+  </div>
+
+  <div class="footer-credit">
+    Custom Quote Link Built by <a href="sms:7753401037?&body=Hey%20Courtney!%20I%20saw%20your%20quote%20app%20and%20want%20one%20for%20my%20business.">Elevate Operations NV</a> • Tap to text for your own link
+  </div>
+</div>
+
+<script>
+  const CLIENT_CONFIG = {
+    businessName: "Sierra Shine Mobile Detailing",
+    tagline: "Instant 30-Second Quote & Same-Week Booking",
+    serviceArea: "Reno • Sparks • Washoe County",
+    providerPhone: "7755550142",
+    cashAppTag: "SierraShineNV",
+    venmoUser: "SierraShineNV",
+    depositAmount: 25,
+    baseServices: [
+      { id: "s1", name: "Express Wash & Interior Refresh", desc: "Sedan / Small SUV • Foam wash, vacuum, wipe-down", price: 95 },
+      { id: "s2", name: "Full Interior & Exterior Detail", desc: "Midsize SUV / Truck • Deep clean, conditioning, wax", price: 175 },
+      { id: "s3", name: "Showroom Restoration + Clay & Seal", desc: "Full-size Truck / 3-Row SUV • Complete reset", price: 260 }
+    ],
+    addons: [
+      { id: "a1", name: "Heavy Pet Hair Removal", desc: "Deep extraction from seats & carpets", price: 35 },
+      { id: "a2", name: "Seat / Carpet Hot-Water Extraction", desc: "Stain & odor treatment", price: 45 },
+      { id: "a3", name: "Engine Bay Degrease & Dress", desc: "Safe low-pressure clean & satin finish", price: 30 },
+      { id: "a4", name: "Headlight Restoration", desc: "UV clarity sanding & sealant", price: 40 }
+    ]
+  };
+
+  let selectedBase = CLIENT_CONFIG.baseServices[0];
+  let selectedAddons = new Set();
+
+  document.title = CLIENT_CONFIG.businessName + " | Instant Quote";
+  document.getElementById("bizName").textContent = CLIENT_CONFIG.businessName;
+  document.getElementById("bizTagline").textContent = CLIENT_CONFIG.tagline;
+  document.getElementById("serviceAreaBadge").textContent = CLIENT_CONFIG.serviceArea;
+
+  function renderServices() {
+    const c = document.getElementById("baseServicesList");
+    c.innerHTML = "";
+    CLIENT_CONFIG.baseServices.forEach(s => {
+      const d = document.createElement("div");
+      d.className = "option-item" + (selectedBase.id === s.id ? " selected" : "");
+      d.innerHTML = `<div class="option-info"><h3>${s.name}</h3><span>${s.desc}</span></div><div class="option-price">$${s.price}</div>`;
+      d.onclick = () => { selectedBase = s; renderServices(); updateTotals(); };
+      c.appendChild(d);
+    });
+  }
+
+  function renderAddons() {
+    const c = document.getElementById("addonsList");
+    c.innerHTML = "";
+    CLIENT_CONFIG.addons.forEach(a => {
+      const on = selectedAddons.has(a.id);
+      const d = document.createElement("div");
+      d.className = "option-item" + (on ? " selected" : "");
+      d.innerHTML = `<div class="option-info"><h3>${on ? "✓ " : "+ "}${a.name}</h3><span>${a.desc}</span></div><div class="option-price">+$${a.price}</div>`;
+      d.onclick = () => { on ? selectedAddons.delete(a.id) : selectedAddons.add(a.id); renderAddons(); updateTotals(); };
+      c.appendChild(d);
+    });
+  }
+
+  function updateTotals() {
+    const base = selectedBase.price;
+    let add = 0;
+    CLIENT_CONFIG.addons.forEach(a => { if (selectedAddons.has(a.id)) add += a.price; });
+    const travel = document.getElementById("custArea").value.includes("+$15") ? 15 : 0;
+    const total = base + add + travel;
+    document.getElementById("summaryBase").textContent = "$" + base;
+    document.getElementById("summaryAddons").textContent = "$" + add;
+    document.getElementById("travelRow").style.display = travel > 0 ? "flex" : "none";
+    document.getElementById("summaryTotal").textContent = "$" + total;
+    return total;
+  }
+
+  document.getElementById("custArea").addEventListener("change", updateTotals);
+
+  function generateBooking() {
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    if (!name || !phone) { alert("Please enter your name and cell phone number."); return; }
+    const area = document.getElementById("custArea").value;
+    const date = document.getElementById("custDate").value || "Flexible";
+    const notes = document.getElementById("custNotes").value.trim() || "None";
+    const total = updateTotals();
+    const chosen = CLIENT_CONFIG.addons.filter(a => selectedAddons.has(a.id)).map(a => `${a.name} (+$${a.price})`).join(", ") || "None";
+    const summary = `NEW QUOTE — ${CLIENT_CONFIG.businessName}\nClient: ${name} (${phone})\nArea: ${area}\nDate: ${date}\nPackage: ${selectedBase.name} ($${selectedBase.price})\nAdd-Ons: ${chosen}\nNotes: ${notes}\nESTIMATED TOTAL: $${total}`;
+    document.getElementById("receiptText").textContent = summary;
+    const dep = CLIENT_CONFIG.depositAmount > 0 ? CLIENT_CONFIG.depositAmount : total;
+    const label = CLIENT_CONFIG.depositAmount > 0 ? `$${dep} Deposit` : `$${total} Total`;
+    document.getElementById("cashAppBtn").href = `https://cash.app/$${CLIENT_CONFIG.cashAppTag}/${dep}`;
+    document.getElementById("cashAppBtn").textContent = `Pay ${label} via Cash App ($${CLIENT_CONFIG.cashAppTag})`;
+    document.getElementById("venmoBtn").href = `https://venmo.com/${CLIENT_CONFIG.venmoUser}?txn=pay&amount=${dep}&note=${encodeURIComponent(CLIENT_CONFIG.businessName + " - " + name)}`;
+    document.getElementById("venmoBtn").textContent = `Pay ${label} via Venmo (@${CLIENT_CONFIG.venmoUser})`;
+    document.getElementById("smsBtn").href = `sms:${CLIENT_CONFIG.providerPhone}?&body=${encodeURIComponent(summary)}`;
+    const conf = document.getElementById("confirmationSection");
+    conf.style.display = "block";
+    conf.scrollIntoView({ behavior: "smooth" });
+  }
+
+  renderServices();
+  renderAddons();
+  updateTotals();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Instant Quote & Booking</title>
   <style>
     :root {
