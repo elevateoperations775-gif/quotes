@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Quote & Booking</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f14;
+      --card-bg: #131922;
+      --card-border: #1f2a38;
+      --accent-blue: #0088ff;
+      --accent-aqua: #00e5c3;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --input-bg: #0e131a;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 540px;
+      padding-bottom: 40px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #111827 0%, #0b0f14 100%);
+      border: 1px solid var(--card-border);
+      border-top: 4px solid var(--accent-aqua);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 229, 195, 0.12);
+      color: var(--accent-aqua);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-aqua);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-item {
+      background-color: var(--input-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .option-item:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .option-item.selected {
+      border-color: var(--accent-aqua);
+      background: rgba(0, 229, 195, 0.08);
+    }
+
+    .option-info h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .option-info span {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .option-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent-aqua);
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+
+    .form-group {
+      margin-bottom
+      
